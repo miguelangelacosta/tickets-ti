@@ -1,4 +1,6 @@
 .env
+.env.example
+database/
 vendor/
 *.log
 .DS_Store
