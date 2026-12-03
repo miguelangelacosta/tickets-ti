@@ -1,0 +1,31 @@
+# Apache .htaccess para Sistema de Gestión de Tickets TI
+# Habilita mod_rewrite para SPA y API REST
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Servir assets estáticos directamente desde frontend/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^assets/(.*)$ frontend/assets/$1 [L]
+    
+    # Si el archivo o directorio existe, servirlo directamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Todo lo demás va al front controller en backend/
+    RewriteRule ^(.*)$ backend/index.php [QSA,L]
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# UTF-8 por defecto
+AddDefaultCharset UTF-8
