@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-key" content="{{API_KEY}}">
+    <title>Sistema de Gestión de Tickets TI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" data-nav="tickets" href="#/tickets">🎫 Tickets TI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" data-nav="tickets" href="#/tickets">Tickets</a></li>
+                    <li class="nav-item"><a class="nav-link" data-nav="usuarios" href="#/usuarios">Consultar Usuarios</a></li>
+                    <li class="nav-item"><a class="nav-link" data-nav="tecnicos" href="#/tecnicos">Técnicos</a></li>
+                    <li class="nav-item"><a class="nav-link" data-nav="dashboard" href="#/dashboard">Indicadores</a></li>
+                </ul>
+                <div class="d-flex">
+                    <span class="text-white-50 small me-3">Soporte TI</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div id="app">
+            <!-- La SPA se renderiza aquí mediante JavaScript -->
+        </div>
+    </div>
+
+    <footer class="text-center py-3 text-muted small border-top">
+        Sistema de Gestión de Tickets TI - SPA sin recarga de página
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app-completo.js"></script>
+</body>
+</html>
